@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manoj Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Manoj<span>Admin</span></h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="active" data-tab="clients">👥 Clients & Jobs</li>
+                <li data-tab="products">✨ Showcase Products</li>
+                <li data-tab="themes">🎨 Themes</li>
+                <li data-tab="cutting">✂️ Cutting Assistant</li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="index.html" class="back-link">← Back to Website</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Clients & Jobs Tab -->
+            <section id="clients-tab" class="tab-content active">
+                <header class="content-header">
+                    <h1>Clients & Job Registry</h1>
+                    <button class="btn primary" onclick="openModal('addClientModal')">+ Add Client/Job</button>
+                </header>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Clients</h3>
+                        <p id="total-clients">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Jobs</h3>
+                        <p id="total-jobs">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Tokens Issued</h3>
+                        <p id="total-tokens">0</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="clients-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Recent Job</th>
+                                <th>Delivery Date</th>
+                                <th>Purchase Total (₹)</th>
+                                <th>Tokens</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clients-list">
+                            <!-- Dynamic Content -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Products Tab -->
+            <section id="products-tab" class="tab-content">
+                <header class="content-header">
+                    <h1>Showcase Products</h1>
+                    <button class="btn primary" onclick="openModal('addProductModal')">+ Add Work</button>
+                </header>
+                <div class="products-grid" id="admin-products-list">
+                    <!-- Dynamic Content -->
+                </div>
+            </section>
+
+            <!-- Themes Tab -->
+            <section id="themes-tab" class="tab-content">
+                <header class="content-header">
+                    <h1>Festival Themes</h1>
+                </header>
+                <div class="theme-selector">
+                    <p>Select a theme to update the live website's appearance based on upcoming festivals.</p>
+                    <div class="theme-options">
+                        <div class="theme-card active" data-theme="default">
+                            <div class="theme-colors" style="background: #0a0a0a; border: 2px solid #d4af37;"></div>
+                            <h3>Default (Premium Gold)</h3>
+                        </div>
+                        <div class="theme-card" data-theme="diwali">
+                            <div class="theme-colors" style="background: #2a0800; border: 2px solid #ff4500;"></div>
+                            <h3>Diwali (Festive Red/Orange)</h3>
+                        </div>
+                        <div class="theme-card" data-theme="holi">
+                            <div class="theme-colors" style="background: #1a0033; border: 2px solid #ff00ff;"></div>
+                            <h3>Holi (Vibrant Colors)</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Cutting Assistant Tab -->
+            <section id="cutting-tab" class="tab-content">
+                <header class="content-header">
+                    <h1>✂️ Blouse Cutting Assistant</h1>
+                </header>
+                <div class="cutting-container">
+                    <div class="cutting-form-area">
+                        <form id="cutting-form">
+                            <div class="form-group">
+                                <label>Blouse Type</label>
+                                <select id="blouse-type" class="form-input">
+                                    <option value="standard">Standard Blouse</option>
+                                    <option value="princess">Princess Cut</option>
+                                    <option value="katori">Katori Blouse</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Full Length (inches)</label>
+                                    <input type="number" id="meas-length" class="form-input" value="14" step="0.5" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Chest (inches)</label>
+                                    <input type="number" id="meas-chest" class="form-input" value="36" step="0.5" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Waist (inches)</label>
+                                    <input type="number" id="meas-waist" class="form-input" value="30" step="0.5" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Shoulder (inches)</label>
+                                    <input type="number" id="meas-shoulder" class="form-input" value="14" step="0.5" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Sleeve Length (inches)</label>
+                                    <input type="number" id="meas-sleeve-len" class="form-input" value="6" step="0.5" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn primary full-width">Generate Blueprint</button>
+                        </form>
+                    </div>
+                    <div class="blueprint-area" id="blueprint-container">
+                        <div class="blueprint-placeholder">Enter measurements and click Generate</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Add Client Modal -->
+    <div id="addClientModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('addClientModal')">&times;</span>
+            <h2>Add New Job</h2>
+            <form id="add-job-form">
+                <div class="form-group">
+                    <label>Customer Name</label>
+                    <input type="text" id="client-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" id="client-phone" required>
+                </div>
+                <div class="form-group">
+                    <label>Job Description (e.g. Silk Blouse)</label>
+                    <input type="text" id="job-desc" required>
+                </div>
+                <div class="form-group">
+                    <label>Delivery Date</label>
+                    <input type="date" id="job-date" required>
+                </div>
+                <div class="form-group">
+                    <label>Price (₹)</label>
+                    <input type="number" id="job-price" required>
+                    <small>1 token awarded per 10 ₹</small>
+                </div>
+                <button type="submit" class="btn primary full-width">Save Job</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div id="addProductModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('addProductModal')">&times;</span>
+            <h2>Add Showcase Product</h2>
+            <form id="add-product-form">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="product-title" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" id="product-desc" required>
+                </div>
+                <div class="form-group">
+                    <label>Image URL (e.g. assets/blouse.png)</label>
+                    <input type="text" id="product-img" required>
+                </div>
+                <button type="submit" class="btn primary full-width">Add to Showcase</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+    <script src="cutting-tool.js"></script>
+</body>
+</html>
